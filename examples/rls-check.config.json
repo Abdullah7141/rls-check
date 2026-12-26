@@ -1,0 +1,23 @@
+{
+  "$schema": "../rls-check.schema.json",
+  "isTestProject": true,
+  "urlEnv": "SUPABASE_URL",
+  "anonKeyEnv": "SUPABASE_ANON_KEY",
+  "fixtureKeyEnv": "SUPABASE_FIXTURE_KEY",
+  "users": [
+    {"name":"alice","emailEnv":"ALICE_EMAIL","passwordEnv":"ALICE_PASSWORD"},
+    {"name":"bob","emailEnv":"BOB_EMAIL","passwordEnv":"BOB_PASSWORD"}
+  ],
+  "tables": [{
+    "name": "notes",
+    "owner": "alice",
+    "ownerColumn": "user_id",
+    "textColumn": "body",
+    "operations": ["select","insert","update","delete"],
+    "expect": {
+      "anonymous": {"select":"deny","insert":"deny","update":"deny","delete":"deny"},
+      "alice": {"select":"allow","insert":"allow","update":"allow","delete":"allow"},
+      "bob": {"select":"deny","insert":"deny","update":"deny","delete":"deny"}
+    }
+  }]
+}

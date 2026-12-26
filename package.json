@@ -1,0 +1,38 @@
+{
+  "name": "rls-check",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Check Supabase row access against an expected permission matrix",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "rls-check": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "rls-check.schema.json"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "prepack": "npm run build",
+    "schema": "node --import tsx scripts/schema.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.95.3",
+    "cli-table3": "0.6.5",
+    "commander": "13.1.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12"
+  }
+}
